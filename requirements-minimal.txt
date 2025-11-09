@@ -1,0 +1,33 @@
+# Minimal requirements for Bengali ASR Curriculum Learning
+# Core dependencies only - install these first
+
+# Core Deep Learning Framework
+torch>=2.0.0
+torchaudio>=2.0.0
+
+# Transformers and HuggingFace
+transformers>=4.35.0
+datasets>=2.14.0
+
+# Audio Processing
+librosa>=0.10.0
+soundfile>=0.12.0
+
+# Bengali Text Processing
+bnunicodenormalizer>=0.1.1
+
+# Metrics and Evaluation
+jiwer>=3.0.0
+
+# Data Processing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Utilities
+tqdm>=4.65.0
+pyyaml>=6.0.0
+

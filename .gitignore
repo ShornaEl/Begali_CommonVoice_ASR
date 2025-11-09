@@ -1,0 +1,54 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+build/
+dist/
+*.egg-info/
+
+# Large data files and checkpoints
+checkpoints/
+model_cache/
+CommonVoice_Bengali_23_0/
+data_processed/
+*.tar.gz
+*.zip
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-*
+
+# OS files
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Training progress and outputs
+training_progress.json
+predictions/
+*.log
+wandb/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+.env.local
+
+# Model files (if too large - uncomment if needed)
+# *.bin
+# *.safetensors
+
+# Temporary files
+*.cache
+*.pkl
+*.pickle

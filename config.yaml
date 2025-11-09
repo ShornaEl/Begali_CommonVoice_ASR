@@ -1,0 +1,76 @@
+# Configuration file for Bengali ASR Curriculum Learning
+
+# Dataset paths
+dataset:
+  root_dir: "CommonVoice_Bengali_23_0/cv-corpus-23.0-2025-09-05/bn"
+  clips_dir: "clips"
+  train_file: "train.tsv"
+  dev_file: "dev.tsv"
+  test_file: "test.tsv"
+  
+# Model configuration
+model:
+  # Model options (try in order if one doesn't work):
+  # 1. "facebook/wav2vec2-base-960h" (base model, smaller, works without auth)
+  # 2. "facebook/wav2vec2-large-960h" (large model, better quality)
+  # 3. "facebook/wav2vec2-large-xlsr-53" (multilingual, may require auth)
+  # 4. "jonatasgrosman/wav2vec2-large-xlsr-53-bengali" (Bengali fine-tuned)
+  model_name: "facebook/wav2vec2-base-960h"
+  cache_dir: "./model_cache"
+  # Set to true to use offline mode (if model is already downloaded)
+  local_files_only: false
+  
+# Training configuration
+training:
+  output_dir: "./checkpoints"
+  num_epochs_per_stage: 15  # Increased from 3 to 15 for better convergence (good balance)
+  batch_size: 2  # Reduced from 8 to avoid OOM (can increase gradient_accumulation_steps to compensate)
+  learning_rate: 1e-4  # Reduced from 3e-4 for better fine-tuning (lower LR = more stable training)
+  warmup_steps: 1500  # Increased from 500 (recommended: 5-10% of total steps for 15 epochs)
+  max_grad_norm: 1.0
+  gradient_accumulation_steps: 8  # Increased to maintain effective batch size of 16
+  save_steps: 1000
+  eval_steps: 500
+  logging_steps: 100
+  use_mixed_precision: true  # Enable mixed precision to save memory
+  max_audio_length: 15.0  # Maximum audio length in seconds (truncate longer audios)
+  
+# Curriculum learning configuration
+curriculum:
+  num_stages: 5  # At least 5 stages as required
+  difficulty_metric: "combined"  # Options: "duration", "speech_rate", "combined"
+  # Difficulty thresholds (percentiles)
+  thresholds:
+    - 0.0   # Stage 1: Easiest 20%
+    - 0.2   # Stage 2: 20-40%
+    - 0.4   # Stage 3: 40-60%
+    - 0.6   # Stage 4: 60-80%
+    - 0.8   # Stage 5: Hardest 20%
+  
+# Feature extraction
+features:
+  min_duration: 1.0  # seconds
+  max_duration: 15.0  # seconds (reduced from 30.0 to save GPU memory)
+  target_sampling_rate: 16000
+  max_audio_length: 15.0  # Maximum audio length in seconds for training (truncate if longer)
+  
+# Text preprocessing
+text_preprocessing:
+  normalize_unicode: true
+  remove_punctuation: false  # Keep punctuation for ASR
+  lowercase: false  # Keep case for Bengali
+  min_words: 2
+  max_words: 50
+  
+# Evaluation
+evaluation:
+  metrics: ["wer", "cer"]
+  save_predictions: true
+  predictions_dir: "./predictions"
+
+# System
+system:
+  num_workers: 4
+  pin_memory: true
+  seed: 42
+

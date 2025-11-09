@@ -1,0 +1,9 @@
+{
+  "do_lower_case": false,
+  "unk_token": "<unk>",
+  "pad_token": "<pad>",
+  "bos_token": "<s>",
+  "eos_token": "</s>",
+  "word_delimiter_token": "|",
+  "tokenizer_class": "Wav2Vec2CTCTokenizer"
+}
